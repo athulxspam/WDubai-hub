@@ -272,7 +272,7 @@ const PAGES=[["home","Home"],["ginger-moon","Ginger Moon"],["attiko","Attiko"],[
 function dubai(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dubai",weekday:"short",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   return {dow:DN.indexOf(p.weekday),utc:Date.UTC(+p.year,+p.month-1,+p.day)}}
 const T=dubai();
-const REFRESH={at:"Wed 02 Dec 2026 · 20:40",changes:"No changes to offers, prices or times across Ginger Moon, Attiko, Farrago, VIYA Fit and Blended."};
+const REFRESH={at:"Fri 04 Dec 2026 · 18:07",changes:"No changes to offers, prices or times across Ginger Moon, Attiko, Farrago, VIYA Fit and Blended."};
 const daysTo=iso=>{const [y,m,d]=iso.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-T.utc)/864e5)};
 function daysText(o){if(o.dl)return o.dl;const d=o.days;if(!d.length)return"Check schedule";if(d.length===7)return"Daily";
   if(d.length===5&&WK.every(x=>d.includes(x)))return"Mon – Fri";if(d.length===2&&d.includes(6)&&d.includes(0))return"Sat & Sun";return d.slice().sort((a,b)=>(a||7)-(b||7)).map(x=>DN[x]).join(" & ")}
