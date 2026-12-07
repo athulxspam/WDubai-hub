@@ -218,12 +218,12 @@ const OUT={
   notes:["Wet Deck is for guests aged 16 and over.","Sun Chasers runs at the weekend, Sunset Sessions on weekdays.","Daily reservations use the shared SevenRooms search, which also lists the other W venues."]},
  "attiko":{name:"Attiko",short:"Attiko",kind:"Japanese & Pan-Asian · Rooftop · 31st floor",c:"#c9a86a",hero:"skybrunch",heroCap:"Sky Brunch, Attiko",
   tag:"High-energy contemporary Japanese and Pan-Asian on the rooftop, with inventive mixology, sake and a curated soundtrack.",
-  hours:[["Sun – Thu","18:00 – 01:00"],["Fri – Sat","18:00 – 02:00"]],phone:"+971 4 350 9983",
+  hours:[["Sun – Fri","17:00 – 02:00"],["Sat","13:00 – 04:00 & 18:00 – 02:00"]],phone:"+971 4 350 9983",
   book:BOOK.at,bookLabel:"Reserve a table",web:"https://www.destinationminaseyahi.com/dining/attiko",
   notes:["Sky Brunch is 18+. Christmas Sky Brunch runs 25 and 26 Dec with live DJs.","Shooting Stars needs advance booking.","Skywards Stars needs a cabin crew or pilot ID card at the door.","Food and drinks menus open from the QR codes on the Attiko page.","Dress code: Smart Elegant.","No beachwear or sportswear in general.","For gentlemen, shorts and open-toe shoes are not allowed.","The venue has an age restriction of 12 years old."]},
  "farrago":{name:"Farrago",short:"Farrago",kind:"Botanical bar & lounge",c:"#e86a4a",hero:"farrago-aerial",heroCap:"Farrago from above",
   tag:"A hidden oasis of greenery. Botanical cocktails, arabesque bites and a secret-haven mood from noon until midnight.",
-  hours:[["Daily","12:00 – 00:00"]],phone:"+971 4 350 9999",
+  hours:[["Daily","10:00 – 01:00"]],phone:"+971 4 350 9999",
   book:BOOK.gm,bookLabel:"Reserve a table",web:"https://www.destinationminaseyahi.com/dining/farrago",
   notes:["Farrago Bites menu opens from the QR code on the Farrago page.","Daily reservations use the shared SevenRooms search, which includes Farrago."]},
  "viya-fit":{name:"VIYA Fit",short:"VIYA Fit",kind:"Gym & wellness club · Dubai Golf",c:"#d4f55a",hero:null,heroCap:"",
@@ -263,6 +263,8 @@ const OFFERS=[
  {o:"viya-fit",name:"Coffee with the Coaches",days:[],time:"Last Friday of every month",price:"25% off coffee",desc:"Meet the coaching team, get personalised tips and talk through your goals. Register through the enquiry form.",url:"https://dubaigolf.com/viyafit/promotions-events/coffee-with-the-coaches/",img:null,type:"Recurring"},
  {o:"blended",name:"Wellness Wednesdays",days:[3],time:"08:00 Yogalates class · Sun beds from 09:00 · The 305",price:"AED 100 class only · AED 250 package",desc:"Beachfront Yogalates (60 minutes). The package adds a sun bed with pool and beach access, plus one dish and one drink from The 305 menu. Book on WhatsApp.",url:"https://wa.me/971505981198",img:null,type:"Recurring"},
  {o:"blended",name:"Spa Day at Mare by Bussola",days:ALL,time:"Within spa hours",price:"AED 550 Mon – Thu · AED 650 Fri – Sun, per person",desc:"60-minute signature massage, Himalayan salt cave, Blended tea ceremony, 2-course lunch and 2 cocktails, with beach access at Mare by Bussola.",url:"https://bw.mywaj.ai/en/booking/services?branch=f4a87cb&package=1018c653-72b1-47c2-8609-71163ef79f88",img:null,type:"Recurring"},
+ {o:"blended",name:"The Festive Glam Edit",days:[],dl:"Festive",time:"Dates not published",price:"On enquiry",desc:"Pre-holiday Glow & Go package covering nails, brows, hair and more. Price and dates are not published online, so ask reception.",url:"https://bw.mywaj.ai/en/booking/services?branch=acd2df1",img:null,type:"Recurring"},
+ {o:"blended",name:"Your Festive Reset",days:[],dl:"Festive",time:"Dates not published",price:"On enquiry",desc:"Festive package listed on the Blended site. The site repeats the Glam Edit wording, so ask reception for what it includes and the price.",url:"https://bw.mywaj.ai/en/booking/services?branch=f4a87cb",img:null,type:"Recurring"},
  {o:"blended",name:"Spa Monthly Drop",days:[],dl:"Monthly",time:"Dates not published",price:"On enquiry",desc:"Monthly spa package featuring Spa Day at Mare by Bussola and signature massage rituals. Contents and prices are not published online, so ask reception.",url:"https://wa.me/971505981198",img:null,type:"Recurring"},
  {o:"blended",name:"Salon Monthly Drop",days:[],dl:"Monthly",time:"Dates not published",price:"On enquiry",desc:"Most-loved salon treatments paired into exclusive monthly packages. Contents and prices are not published online, so ask reception.",url:"https://wa.me/971505981198",img:null,type:"Recurring"}
 ];
@@ -272,7 +274,7 @@ const PAGES=[["home","Home"],["ginger-moon","Ginger Moon"],["attiko","Attiko"],[
 function dubai(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dubai",weekday:"short",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   return {dow:DN.indexOf(p.weekday),utc:Date.UTC(+p.year,+p.month-1,+p.day)}}
 const T=dubai();
-const REFRESH={at:"Fri 04 Dec 2026 · 18:07",changes:"No changes to offers, prices or times across Ginger Moon, Attiko, Farrago, VIYA Fit and Blended."};
+REFRESH={at:"Mon 07 Dec 2026 · 18:37",changes:"Opening hours changed: Attiko now Sun – Fri 17:00 – 02:00, Sat 13:00 – 04:00 and 18:00 – 02:00. Farrago now daily 10:00 – 01:00. New at Blended: The Festive Glam Edit and Your Festive Reset (no price or dates published). The Monthly Drops are no longer on the Blended page."};
 const daysTo=iso=>{const [y,m,d]=iso.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-T.utc)/864e5)};
 function daysText(o){if(o.dl)return o.dl;const d=o.days;if(!d.length)return"Check schedule";if(d.length===7)return"Daily";
   if(d.length===5&&WK.every(x=>d.includes(x)))return"Mon – Fri";if(d.length===2&&d.includes(6)&&d.includes(0))return"Sat & Sun";return d.slice().sort((a,b)=>(a||7)-(b||7)).map(x=>DN[x]).join(" & ")}
