@@ -291,7 +291,7 @@ const PAGES=[["home","Home"],["ginger-moon","Ginger Moon"],["attiko","Attiko"],[
 function dubai(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dubai",weekday:"short",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   return {dow:DN.indexOf(p.weekday),utc:Date.UTC(+p.year,+p.month-1,+p.day)}}
 const T=dubai();
-REFRESH={at:"Tue 15 Dec 2026 · 04:42",changes:"No changes to offers, prices, times or hours across Ginger Moon, Attiko, Farrago, VIYA Fit and Blended."};
+REFRESH={at:"Tue 15 Dec 2026 · 06:37",changes:"No changes to offers, prices, times or hours across Ginger Moon, Attiko, Farrago, VIYA Fit and Blended."};
 const daysTo=iso=>{const [y,m,d]=iso.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-T.utc)/864e5)};
 function daysText(o){if(o.dl)return o.dl;const d=o.days;if(!d.length)return"Check schedule";if(d.length===7)return"Daily";
   if(d.length===5&&WK.every(x=>d.includes(x)))return"Mon – Fri";if(d.length===2&&d.includes(6)&&d.includes(0))return"Sat & Sun";return d.slice().sort((a,b)=>(a||7)-(b||7)).map(x=>DN[x]).join(" & ")}
@@ -414,8 +414,8 @@ document.addEventListener("click",e=>{
     const k=document.body.dataset.page,F=f.dataset.f;$("#cards").innerHTML=OFFERS.filter(o=>o.o===k&&(F==="All"||o.type===F)).map(card).join("");return}
   const g=e.target.closest("[data-go]");if(g&&!e.target.closest("a")){const id=g.dataset.go;try{history.replaceState(null,"","#"+id)}catch(_){}CUR=id;route(id);return}
   if(e.target.closest("#wuC")){const P=document.getElementById("wuP"),html="<html><body><!--StartFragment-->"+P.innerHTML+"<!--EndFragment--></body></html>",txt=document.getElementById("wuT").innerText;
-    const old=()=>{const r=document.createRange();r.selectNode(P);const q=getSelection();q.removeAllRanges();q.addRange(r);let ok=false;try{ok=document.execCommand("copy")}catch(_){}q.removeAllRanges();toast(ok?"Table copied":"Select the table and copy")};
-    if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([txt],{type:"text/plain"})})]).then(()=>toast("Table copied"),old)}else old();return}
+    const sel=()=>{const r=document.createRange();r.selectNode(P);const q=getSelection();q.removeAllRanges();q.addRange(r);let ok=false;try{ok=document.execCommand("copy")}catch(_){}q.removeAllRanges();return ok};
+    if(sel())toast("Table copied");else if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([txt],{type:"text/plain"})})]).then(()=>toast("Table copied"),()=>toast("Select the table and copy"))}else toast("Select the table and copy");return}
   const d=e.target.closest("[data-day]");if(d){wkDay=+d.dataset.day;fillWeek()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(document.getElementById("dv")||document.getElementById("dm")))dirClose();if(e.key==="Escape")document.getElementById("lb")?.remove()});
 let CUR="home";let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1800)}
