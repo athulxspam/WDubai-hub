@@ -251,9 +251,9 @@ const OUT={
 
  ,"blended":{name:"Blended",short:"Blended",kind:"Spa & Salon · Wellness",c:"#d9a77a",hero:null,heroCap:"",
   tag:"The W Dubai spa and salon. Signature massage rituals, Himalayan salt cave relaxation, and a Wednesday morning by the water.",
-  hours:[["Spa · Mon – Sun","10:00 – 20:00"],["Salon · Tue – Sun","10:00 – 19:00"],["Salon · Mon","Closed"]],phone:"+971 50 598 1198",
+  hours:[["Spa · Mon – Sun","10:00 – 20:00"],["Salon · Tue – Sun","10:00 – 19:00"],["Salon · Mon","Closed"],["Festive · 24 Dec Christmas Eve","09:00 – 17:00 · last appointment 15:30"],["Festive · 25 Dec Christmas Day","Closed"],["Festive · 31 Dec New Year's Eve","09:00 – 17:00 · last appointment 15:30"],["Festive · 1 Jan New Year's Day","Closed"]],phone:"+971 50 598 1198",
   book:"https://linktr.ee/Blendedwellnessdxb",bookLabel:"Book a treatment",web:"https://blendedwellness.com/experiences/",
-  notes:["The number above is the reception WhatsApp. Landline: +971 4 423 8325. Email: reception@blended-wellness.com.","Wellness Wednesdays, Spa Day at Mare by Bussola and the monthly drops are booked through reception on WhatsApp, or through the Spa Day booking links.","Prices and dates for the Spa and Salon Monthly Drops are not published on the website. Ask reception for the current packages.","Gift vouchers are available through the Blended website."]}
+  notes:["Festive hours (24 Dec, 25 Dec, 31 Dec, 1 Jan) apply to both Spa and Salon. They were confirmed by Blended and are not yet on the Blended website.","The number above is the reception WhatsApp. Landline: +971 4 423 8325. Email: reception@blended-wellness.com.","Wellness Wednesdays, Spa Day at Mare by Bussola and the monthly drops are booked through reception on WhatsApp, or through the Spa Day booking links.","Prices and dates for the Spa and Salon Monthly Drops are not published on the website. Ask reception for the current packages.","Gift vouchers are available through the Blended website."]}
 };
 const ALL=[0,1,2,3,4,5,6], WK=[1,2,3,4,5], WE=[6,0];
 const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], DF=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -291,7 +291,7 @@ const PAGES=[["home","Home"],["ginger-moon","Ginger Moon"],["attiko","Attiko"],[
 function dubai(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dubai",weekday:"short",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   return {dow:DN.indexOf(p.weekday),utc:Date.UTC(+p.year,+p.month-1,+p.day)}}
 const T=dubai();
-REFRESH={at:"Tue 15 Dec 2026 · 06:37",changes:"No changes to offers, prices, times or hours across Ginger Moon, Attiko, Farrago, VIYA Fit and Blended."};
+REFRESH={at:"Thu 17 Dec 2026 · 23:17",changes:"New: Blended Spa & Salon festive hours (24 Dec and 31 Dec 09:00 – 17:00, last appointment 15:30; closed 25 Dec and 1 Jan). Not yet on the Blended website. No other changes to offers, prices, times or hours."};
 const daysTo=iso=>{const [y,m,d]=iso.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-T.utc)/864e5)};
 function daysText(o){if(o.dl)return o.dl;const d=o.days;if(!d.length)return"Check schedule";if(d.length===7)return"Daily";
   if(d.length===5&&WK.every(x=>d.includes(x)))return"Mon – Fri";if(d.length===2&&d.includes(6)&&d.includes(0))return"Sat & Sun";return d.slice().sort((a,b)=>(a||7)-(b||7)).map(x=>DN[x]).join(" & ")}
