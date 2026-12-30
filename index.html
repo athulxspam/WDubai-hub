@@ -18,6 +18,7 @@ body[data-page="attiko"]{--bg:#080a1a;--a:#c9a86a;--b:#9a86e6;--tint:rgba(201,16
 body[data-page="farrago"]{--bg:#0a1912;--a:#e86a4a;--b:#7fc29b;--tint:rgba(232,106,74,.09)}
 body[data-page="viya-fit"]{--bg:#0c0e0f;--a:#d4f55a;--b:#6fd0ff;--tint:rgba(212,245,90,.07)}
 body[data-page="blended"]{--bg:#1a120c;--a:#d9a77a;--b:#9aa072;--tint:rgba(217,167,122,.09)}
+body[data-page="uae"]{--bg:#07140d;--a:#7fd6a0;--b:#ff6b6b;--tint:rgba(127,214,160,.08)}
 body[data-page="festive"]{--bg:#16080f;--a:#ffd37a;--b:#ff6b8b;--tint:rgba(255,211,122,.08)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -91,6 +92,12 @@ section.blk{display:grid;gap:16px;margin-top:44px}
 @media(max-width:520px){.tile,.tile.w6{grid-column:span 12!important;min-height:190px}}
 
 /* page head */
+.uaeph{position:relative;isolation:isolate}
+.uaeph>div:not(.uflagbg){position:relative;z-index:1}
+.uflagbg{position:absolute;inset:-46px -3% -34px 14%;z-index:0;pointer-events:none;opacity:.3;filter:blur(1.2px);
+-webkit-mask-image:radial-gradient(ellipse 62% 70% at 46% 52%,#000 12%,rgba(0,0,0,.55) 42%,transparent 78%);mask-image:radial-gradient(ellipse 62% 70% at 46% 52%,#000 12%,rgba(0,0,0,.55) 42%,transparent 78%)}
+.uflagbg svg{width:100%;height:100%;display:block}
+@media(max-width:640px){.uflagbg{inset:-30px -12% -20px -12%;opacity:.26}}
 .ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:34px;align-items:end;padding-block:10px 8px}
 .ph.solo{grid-template-columns:minmax(0,1fr)}
 .ph h1{font-size:clamp(44px,10vw,118px);color:var(--ink)}
@@ -145,7 +152,7 @@ body[data-page="blended"] .btn,body[data-page="viya-fit"] .btn,body[data-page="f
 /* festive */
 .dateblk{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;padding-block:22px;border-top:1px solid var(--line)}
 .dateblk .d{font-weight:600;font-size:clamp(54px,8vw,84px);line-height:.85;color:var(--a)}
-.dateblk .d small{display:block;font-size:12px;letter-spacing:.2em;color:var(--mute);font-weight:500;margin-top:10px}
+.dateblk .d small{display:block;font-size:12px;letter-spacing:.2em;color:var(--mute);font-weight:500;margin-top:10px;line-height:1.6}
 @media(max-width:640px){.dateblk{grid-template-columns:minmax(0,1fr)}}
 .gap{border:1px dashed var(--line);padding:18px 20px;display:grid;gap:8px;background:var(--tint)}
 .gap ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px;display:grid;gap:4px}
@@ -276,7 +283,7 @@ const OFFERS=[
  {o:"viya-fit",name:"Personal plans",days:[],time:"By arrangement",price:"On enquiry",desc:"Personal Training, B.TRANSFORMED and Learn To Lift.",url:"https://www.dubaigolf.com/viyafit/",img:null,type:"Recurring"},
  {o:"viya-fit",name:"VIYA Padel",days:[],time:"Rooftop courts",price:"Pay & Play or coaching",desc:"Rooftop padel courts, booked through VIYA. Padel season is back, announced 20 Nov 2026.",url:"https://dubaigolf.com/viyafit/viya-padel/",img:null,type:"Recurring"},
  {o:"viya-fit",name:"Ladies Night",days:[],time:"Mondays · 18:00 (confirm day)",price:"AED 129 package",desc:"Reformer Pilates class, a post-workout drink (matcha, coffee or protein shake) and sauna and steam access. Advance booking required. The event page also mentions Tuesday sessions, so confirm the day with the team.",url:"https://dubaigolf.com/viyafit/promotions-events/ladies-night-at-viya-fit-mina-seyahi/",img:null,type:"Recurring"},
- {o:"viya-fit",name:"HYROX Starter Pack",days:[],time:"No dates published",price:"AED 239 for 3 classes",desc:"Three 60-minute sessions in the HYROX race format. Valid for 30 days from purchase. Buy through reception on WhatsApp +971 50 383 4645.",url:"https://dubaigolf.com/viyafit/promotions-events/hyrox-starter-pack-at-viya-fit/",img:null,type:"Recurring"},{o:"viya-fit",name:"January Reset",days:[],time:"No dates published",price:"On enquiry",desc:"New promotion listed on the VIYA Fit site. Price and dates are not published yet, so please confirm with VIYA Fit.",url:"https://www.dubaigolf.com/viyafit/",img:null,type:"Recurring"},{o:"viya-fit",name:"The HYROX Challenge: Series 2",days:[],time:"No dates published",price:"On enquiry",desc:"Register your interest on the VIYA Fit site. Dates and price are not published yet.",url:"https://www.dubaigolf.com/viyafit/",img:null,type:"Recurring"},{o:"viya-fit",name:"Recovery at VIYA Fit",days:[],time:"No dates published",price:"On enquiry",desc:"Recovery promotion listed on the VIYA Fit site. Details are not published yet, so please confirm with VIYA Fit.",url:"https://www.dubaigolf.com/viyafit/",img:null,type:"Recurring"},
+ {o:"viya-fit",name:"HYROX Starter Pack",days:[],time:"No dates published",price:"AED 239 for 3 classes",desc:"Three 60-minute sessions in the HYROX race format. Valid for 30 days from purchase. Buy through reception on WhatsApp +971 50 383 4645.",url:"https://dubaigolf.com/viyafit/promotions-events/hyrox-starter-pack-at-viya-fit/",img:null,type:"Recurring"},{o:"viya-fit",name:"January Reset",days:[],time:"No dates published",price:"On enquiry",desc:"New promotion listed on the VIYA Fit site. Price and dates are not published yet, so please confirm with VIYA Fit.",url:"https://www.dubaigolf.com/viyafit/",img:null,type:"Recurring"},{o:"viya-fit",name:"The HYROX Challenge: Series 2",days:[],time:"No dates published",price:"On enquiry",desc:"Register your interest on the VIYA Fit site. Dates and price are not published yet.",url:"https://www.dubaigolf.com/viyafit/",img:null,type:"Recurring"},{o:"viya-fit",name:"Recovery at VIYA Fit",days:[],time:"No dates published",price:"On enquiry",desc:"Recovery at VIYA Fit includes red light therapy. Price and dates are not published yet, so please confirm with VIYA Fit.",url:"https://www.dubaigolf.com/viyafit/",img:null,type:"Recurring"},
  {o:"viya-fit",name:"Coffee with the Coaches",days:[],time:"Last Friday of every month",price:"25% off coffee",desc:"Meet the coaching team, get personalised tips and talk through your goals. Register through the enquiry form.",url:"https://dubaigolf.com/viyafit/promotions-events/coffee-with-the-coaches/",img:null,type:"Recurring"},
  {o:"blended",name:"Wellness Wednesdays",days:[3],time:"08:00 Yogalates class · Sun beds from 09:00 · The 305",price:"AED 100 class only · AED 250 package",desc:"Beachfront Yogalates (60 minutes). The package adds a sun bed with pool and beach access, plus one dish and one drink from The 305 menu. Book on WhatsApp.",url:"https://wa.me/971505981198",img:null,type:"Recurring"},
  {o:"blended",name:"Saturday Wellness at DRIFT",days:[6],time:"Morning class (time not published)",price:"AED 260 per person",desc:"Blended x DRIFT Saturday morning of wellness (yoga or pilates), followed by pool and beach access and a reserved sun lounger. Price includes the class and sun lounger.",url:"https://blendedwellness.com/",img:null,type:"Recurring"},
@@ -286,13 +293,13 @@ const OFFERS=[
  {o:"blended",name:"Spa Monthly Drop",days:[],dl:"Monthly",time:"Dates not published",price:"On enquiry",desc:"Monthly spa package featuring Spa Day at Mare by Bussola and signature massage rituals. Contents and prices are not published online, so ask reception.",url:"https://wa.me/971505981198",img:null,type:"Recurring"},
  {o:"blended",name:"Salon Monthly Drop",days:[],dl:"Monthly",time:"Dates not published",price:"On enquiry",desc:"Most-loved salon treatments paired into exclusive monthly packages. Contents and prices are not published online, so ask reception.",url:"https://wa.me/971505981198",img:null,type:"Recurring"}
 ];
-const PAGES=[["home","Home"],["ginger-moon","Ginger Moon"],["attiko","Attiko"],["farrago","Farrago"],["viya-fit","VIYA Fit"],["blended","Blended"],["festive","Festive"],["week","This Week"],["directory","Directory"]];
+const PAGES=[["home","Home"],["ginger-moon","Ginger Moon"],["attiko","Attiko"],["farrago","Farrago"],["viya-fit","VIYA Fit"],["blended","Blended"],["festive","Festive"],["uae","UAE Calendar"],["week","This Week"],["directory","Directory"]];
 
 /* Dubai time */
 function dubai(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dubai",weekday:"short",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   return {dow:DN.indexOf(p.weekday),utc:Date.UTC(+p.year,+p.month-1,+p.day)}}
 const T=dubai();
-REFRESH={at:"Sun 27 Dec 2026 · 10:13",changes:"Blended: added Saturday Wellness at DRIFT (AED 260). No other changes."};
+REFRESH={at:"Wed 30 Dec 2026 · 16:26",changes:"VIYA Fit Recovery now notes red light therapy. No other changes to offers, prices, times or hours."};
 const daysTo=iso=>{const [y,m,d]=iso.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-T.utc)/864e5)};
 function daysText(o){if(o.dl)return o.dl;const d=o.days;if(!d.length)return"Check schedule";if(d.length===7)return"Daily";
   if(d.length===5&&WK.every(x=>d.includes(x)))return"Mon – Fri";if(d.length===2&&d.includes(6)&&d.includes(0))return"Sat & Sun";return d.slice().sort((a,b)=>(a||7)-(b||7)).map(x=>DN[x]).join(" & ")}
@@ -322,7 +329,7 @@ function home(){
     <div class="today">${td.length?td.map(rowOf).join(""):'<p class="label">No recurring activations today.</p>'}</div></section>
    <section class="blk"><div class="head"><h2>Choose a space</h2></div><div class="tiles">
     ${tile("ginger-moon")}${tile("attiko")}${tile("farrago")}${tile("viya-fit")}${tile("blended")}
-    <a class="tile w6" href="#festive" style="--c:#ffd37a"><div class="top"><div><span class="label">New Year's Eve</span><h3 style="margin-top:12px">Festive season</h3><p>Midnight Magic, Euphoria NYE.</p></div><div style="text-align:right"><div class="count">${nye>0?nye:"0"}</div><span class="label">${nye>0?"days to New Year's Eve":nye===0?"New Year's Eve is today":"festive dates passed"}</span></div></div><div class="meta"><span class="label">${nye>=0?"See all festive dates":"Festive dates passed"}</span><span class="arrow">→</span></div></a>
+    ${nye>=0?`<a class="tile w6" href="#festive" style="--c:#ffd37a"><div class="top"><div><span class="label">New Year's Eve</span><h3 style="margin-top:12px">Festive season</h3><p>Midnight Magic, Euphoria NYE.</p></div><div style="text-align:right"><div class="count">${nye>0?nye:"0"}</div><span class="label">${nye>0?"days to New Year's Eve":nye===0?"New Year's Eve is today":"festive dates passed"}</span></div></div><div class="meta"><span class="label">${nye>=0?"See all festive dates":"Festive dates passed"}</span><span class="arrow">→</span></div></a>`:""}${(()=>{const c=calNext();if(!c)return"";const n=daysTo(c.s);return `<a class="tile ${nye>=0?"w6":""}" href="#uae" style="--c:#7fd6a0${nye>=0?"":";grid-column:span 12"}"><div class="top"><div><span class="label">UAE calendar</span><h3 style="margin-top:12px">Next special day</h3><p>${c.n}, ${fmtD(c.s)}.</p></div><div style="text-align:right"><div class="count">${n}</div><span class="label">${n===1?"day to go":n===0?"today":"days to go"}</span></div></div><div class="meta"><span class="label">Official UAE holidays and Dubai events</span><span class="arrow">→</span></div></a>`})()}
     <a class="tile w3" href="#week" style="--c:#f0eee2;grid-column:span 3"><div><span class="label">Day by day</span><h3 style="margin-top:12px">This week</h3></div><div class="meta"><span class="label">Pick any day</span><span class="arrow">→</span></div></a>
     <a class="tile w3" href="#directory" style="--c:#6fd0ff;grid-column:span 12;min-height:120px"><div><span class="label">Quick reference</span><h3 style="margin-top:12px">Directory</h3></div><div class="meta"><span class="label">Hours · phones</span><span class="arrow">→</span></div></a>
    </div></section>`}
@@ -342,6 +349,46 @@ function outlet(k){const O=OUT[k];const list=OFFERS.filter(o=>o.o===k);const fir
     <div class="grid" id="cards">${list.map(card).join("")}</div></section>
    <section class="blk"><div class="head"><h2>Good to know</h2></div><div class="gap"><ul>${O.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div></section>`}
 
+const CAL=[
+{n:"New Year's Day",s:"2027-01-01",e:"2027-01-01",k:"Public holiday",d:"Official paid holiday for the federal government and the private sector, announced by FAHR and MoHRE.",src:"wam"},
+{n:"Dubai Shopping Festival",s:"2026-12-04",e:"2027-01-17",k:"Dubai event",d:"32nd edition, to 17 Jan 2027. The DSF sale season runs on to 31 Jan 2027.",src:"dsf"},
+{n:"Hag Al Leila",s:null,e:"2027-01-31",when:"Last week of January 2027",k:"Dubai event",d:"Exact date not published yet.",src:"retail",ord:"2027-01-25"},
+{n:"Ramadan and Eid, Season of Wulfa",s:"2027-02-08",e:"2027-03-14",k:"Dubai event",d:"Dubai's Ramadan and Eid season, from the 2027 Retail Calendar. Public holiday dates are announced separately (see below).",src:"retail"},
+{n:"Dubai Summer Surprises",s:"2027-07-01",e:"2027-08-29",k:"Dubai event",d:"60 days of shopping, entertainment and family experiences.",src:"retail"},
+{n:"UAE National Day",s:"2027-12-02",e:"2027-12-03",k:"Public holiday",d:"Fixed by Cabinet Resolution No. 27 of 2024: 2 and 3 December every year.",src:"cab"}
+];
+const CALSRC={wam:["WAM: 1 Jan 2027 public holiday (FAHR and MoHRE)","https://www.wam.ae/en/article/c3qc3zq-friday-january-2027-announced-public-holiday-for"],
+dsf:["WAM: Dubai Shopping Festival (DFRE, Dubai DET)","https://www.wam.ae/en/article/c3wafq4-over-1000-brands-4000-retail-outlets-participate"],
+retail:["WAM: Dubai 2027 Retail Calendar (DFRE, Dubai DET)","https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar"],
+cab:["UAE Legislation: Cabinet Resolution No. 27 of 2024, Public Holidays","https://uaelegislation.gov.ae/en/legislations/2595"],
+uae:["u.ae: Public holidays (UAE Government portal)","https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays"]};
+const CALWAIT=[["Eid Al Fitr","1 to 3 Shawwal (plus day 30 of Ramadan if Ramadan has 30 days)"],["Arafah Day","9 Dhu Al Hijjah"],["Eid Al Adha","10 to 12 Dhu Al Hijjah"],["Hijri New Year","1 Muharram"],["Prophet Mohammed's birthday","12 Rabi' Al Awwal"]];
+const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],WDN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const fmtD=iso=>{const [y,m,d]=iso.split("-").map(Number);return WDN[new Date(Date.UTC(y,m-1,d)).getUTCDay()]+" "+d+" "+MON[m-1][0]+MON[m-1].slice(1).toLowerCase()+(y!==new Date(T.utc).getUTCFullYear()?" "+y:"")};
+function calLive(){return CAL.filter(c=>daysTo(c.e)>=0).sort((a,b)=>(a.s||a.ord)<(b.s||b.ord)?-1:1)}
+function calNext(){return CAL.filter(c=>c.s&&daysTo(c.s)>=0).sort((a,b)=>a.s<b.s?-1:1)[0]}
+function calTag(c){if(!c.s)return c.when.toUpperCase();const a=daysTo(c.s),b=daysTo(c.e);return a>0?a+(a===1?" DAY":" DAYS")+" TO GO":a===0?"STARTS TODAY":(b===0?"LAST DAY TODAY":"ON NOW · "+b+(b===1?" DAY":" DAYS")+" LEFT")}
+function uaeFlag(){
+  const FX=60,FY=70,FW=680,FH=220,A=20,L=340,N=8,ST=20,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wy=(x,ph)=>A*Math.sin(2*Math.PI*(x-FX)/L-ph)*((x-FX)/FW*.8+.2);
+  const poly=(x0,x1,y0,y1,ph)=>{const xs=[];for(let x=x0;x<x1;x+=ST)xs.push(x);xs.push(x1);
+    const t=xs.map(x=>[x,y0+wy(x,ph)]),b=xs.slice().reverse().map(x=>[x,y1+wy(x,ph)]);
+    return "M"+t.concat(b).map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L")+"Z"};
+  const bands=[["#e4002b",FX,FX+FW/4,FY,FY+FH],["#009a44",FX+FW/4,FX+FW,FY,FY+FH/3],["#f2f2f2",FX+FW/4,FX+FW,FY+FH/3,FY+2*FH/3],["#1b1b1b",FX+FW/4,FX+FW,FY+2*FH/3,FY+FH]];
+  const ph=k=>2*Math.PI*k/N;
+  const anim=(x0,x1,y0,y1)=>rm?"":`<animate attributeName="d" dur="9s" repeatCount="indefinite" values="${Array.from({length:N+1},(_,k)=>poly(x0,x1,y0,y1,ph(k))).join(";")}"/>`;
+  const shape=(f,x0,x1,y0,y1)=>`<path fill="${f}" d="${poly(x0,x1,y0,y1,0)}">${anim(x0,x1,y0,y1)}</path>`;
+  return `<svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ufs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${L}" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".55"/>${rm?"":`<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="${L} 0" dur="9s" repeatCount="indefinite"/>`}</linearGradient></defs>${bands.map(b=>shape(...b)).join("")}${shape("url(#ufs)",FX,FX+FW,FY,FY+FH)}</svg>`}
+function uaecal(){const L=calLive(),used=new Set();
+  const blocks=L.map(c=>{used.add(c.src);const ref=c.s&&daysTo(c.s)<0?c.e:(c.s||c.ord);const [y,m,d]=ref.split("-").map(Number);
+    const when=c.s?(c.s===c.e?fmtD(c.s):fmtD(c.s)+" to "+fmtD(c.e)):c.when;
+    return `<div class="dateblk"><div class="d">${c.s?d:'<span style="font-size:.6em">TBC</span>'}<small>${(c.s?MON[m-1]:"JAN")+" · "+calTag(c)}</small></div><div class="grid"><article class="card" style="--c:var(--a)"><span class="label">${c.k}</span><h3 style="margin-top:10px">${c.n}</h3><p>${when}</p><p>${c.d}</p><p class="label"><a href="${CALSRC[c.src][1]}" target="_blank" rel="noopener">Source</a></p></article></div></div>`}).join("");
+  const wait=CALWAIT.map(([a,b])=>`<li><b>${a}</b>: ${b}</li>`).join("");
+  const src=Object.keys(CALSRC).filter(k=>k==="uae"||used.has(k)).map(k=>`<li><a href="${CALSRC[k][1]}" target="_blank" rel="noopener">${CALSRC[k][0]}</a></li>`).join("");
+  return `<div class="ph solo uaeph"><div class="uflagbg" aria-hidden="true">${uaeFlag()}</div><div><h1>UAE <em>calendar</em></h1><p class="tag">Public holidays and Dubai events</p></div></div>
+  <section class="blk">${blocks}</section>
+  <section class="blk"><div class="head"><h2>Dates announced closer to the day</h2></div><div class="gap"><p>Islamic holidays follow moon sighting, so the UAE announces the exact dates only a few days before. They will be added here with a countdown once announced.</p><ul>${wait}</ul></div></section>
+  <section class="blk"><div class="head"><h2>Sources</h2></div><div class="gap"><ul>${src}</ul></div></section>`}
 function festive(){const f=OFFERS.filter(o=>o.type==="Festive");const dates=[["2026-12-31","31","Thu · Dec"]];
   return `<div class="ph solo"><div><span class="label">W Dubai – Mina Seyahi · December 2026</span><h1 style="margin-top:18px">Festive <em>season</em></h1></div></div>
   <section class="blk">${dates.map(([iso,d,l])=>{const n=daysTo(iso);return `<div class="dateblk"><div class="d">${d}<small>${l.toUpperCase()} · ${n>0?n+" DAYS TO GO":n===0?"TODAY":"PASSED"}</small></div><div class="grid">${f.filter(o=>o.date===iso).map(card).join("")}</div></div>`}).join("")}</section>
@@ -392,10 +439,10 @@ document.open();document.write(/<body[^>]*>/.test(h)?h.replace(/<body[^>]*>/,m=>
 function dirClose(){document.getElementById("dv")?.remove();document.body.style.overflow=""}
 function dirPrompt(){if(!document.getElementById("dv"))dirShow(DIRH)}
 /* router */
-const V={home,festive,week,directory};
-function route(id){id=id||location.hash.slice(1);if(!PAGES.some(p=>p[0]===id))id="home";
+const V={home,festive,uae:uaecal,week,directory};
+function route(id){id=id||location.hash.slice(1);const PG=PAGES.filter(p=>p[0]!=="festive"||daysTo("2026-12-31")>=0);if(!PG.some(p=>p[0]===id))id="home";
   document.body.dataset.page=id;
-  $("#nav").innerHTML=PAGES.map(([k,l])=>`<a href="#${k}" ${k===id?'aria-current="page"':""}>${l}</a>`).join("");
+  $("#nav").innerHTML=PG.map(([k,l])=>`<a href="#${k}" ${k===id?'aria-current="page"':""}>${l}</a>`).join("");
   const v=$("#view");v.style.animation="none";v.offsetHeight;v.style.animation="";
   v.innerHTML=(V[id]||(()=>outlet(id)))();
   if(id==="week")fillWeek();
@@ -427,7 +474,7 @@ const cv=$("#bg"),cx=cv.getContext("2d"),RM=matchMedia("(prefers-reduced-motion:
 let W,H,DPR,mode="home",S=[],t0=0,mx=.5,my=.5,raf;
 const rgb=h=>{h=h.replace("#","");return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]};
 const rgba=(h,a)=>{const c=rgb(h);return`rgba(${c[0]},${c[1]},${c[2]},${a})`};
-const COL={home:["#f0eee2","#ff8a4c","#c9a86a","#7fc29b"],"ginger-moon":["#ff8a4c","#f2c98a"],attiko:["#c9a86a","#9a86e6"],farrago:["#e86a4a","#7fc29b","#f0eee2"],"viya-fit":["#d4f55a","#6fd0ff"],blended:["#d9a77a","#9aa072"],festive:["#ffd37a","#ff6b8b"],week:["#f0eee2","#6fd0ff"],directory:["#f0eee2","#6fd0ff"]};
+const COL={home:["#f0eee2","#ff8a4c","#c9a86a","#7fc29b"],"ginger-moon":["#ff8a4c","#f2c98a"],attiko:["#c9a86a","#9a86e6"],farrago:["#e86a4a","#7fc29b","#f0eee2"],"viya-fit":["#d4f55a","#6fd0ff"],blended:["#d9a77a","#9aa072"],festive:["#ffd37a","#ff6b8b"],uae:["#7fd6a0","#ff6b6b"],week:["#f0eee2","#6fd0ff"],directory:["#f0eee2","#6fd0ff"]};
 function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
 function setMode(m){mode=m;S=[];const r=Math.random;
   if(m==="attiko")for(let i=0;i<150;i++)S.push({x:r(),y:r()*.8,s:r()*1.4+.3,p:r()*6.28,v:.5+r()*1.5});
